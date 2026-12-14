@@ -294,7 +294,7 @@ function studioView() {
         <input id="file-input" type="file" multiple accept=".pdf,.docx,.doc,.txt,.md,.json" hidden>
       </div>
       ${fileChips ? '<div class="file-list">' + fileChips + "</div>" : ""}`
-    : `<textarea id="paste-input" class="paste-area" placeholder="直接粘贴题目文本，例如：&#10;一、选择题&#10;1. 8086 当前被执行的指令存放在（ ）。&#10;A. DS:BX  B. SS:SP  C. CS:PC  D. CS:IP&#10;正确答案：D&#10;&#10;二、判断题&#10;1. SRAM 不需要动态刷新。（ ）&#10;正确答案：√">${esc(studio.pasteText)}</textarea>`;
+    : `<textarea id="paste-input" class="paste-area" placeholder="直接粘贴题目文本（支持单独答案行，也支持答案已填在括号/横线上），例如：&#10;一、选择题&#10;1. 8086 当前被执行的指令存放在（ D ）。&#10;A. DS:BX  B. SS:SP  C. CS:PC  D. CS:IP&#10;&#10;二、填空题&#10;1. 8086 有（20）条地址线，可直接寻址 ___1MB___ 内存空间。&#10;&#10;三、判断题&#10;1. SRAM 不需要动态刷新。（√）">${esc(studio.pasteText)}</textarea>`;
 
   const aiConfigHtml = isAi ? `
     <div class="ai-panel">
@@ -343,7 +343,7 @@ function studioView() {
       <div class="engine-cards">
         <button type="button" data-act="engine" data-v="rules" class="engine-card ${!isAi ? "on" : ""}">
           <strong>免费本地规则解析</strong>
-          <small>免 Key、秒级出题，支持单选/多选/判断/填空、文末答案表与丢失对错符号识别</small>
+          <small>免 Key、秒级出题，支持单选/多选/判断/填空、括号/下划线内嵌答案、文末答案表与丢失对错符号识别</small>
         </button>
         <button type="button" data-act="engine" data-v="ai" class="engine-card ${isAi ? "on" : ""}">
           <strong>AI 深度解析（BYOK）</strong>
