@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>知习 · 通用题库生成器</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/pdf.min.js"></script>
+  <script defer src="vendor/mammoth.browser.min.js"></script>
+  <script defer src="parser.js"></script>
+  <script defer src="exporter.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <div class="headwrap">
+      <a href="#studio" class="brand"><img src="mark.svg" width="37" height="37" alt="">知习</a>
+      <span class="brand-sub">通用题库生成器</span>
+      <nav aria-label="主导航">
+        <a href="#studio">生成台</a>
+        <a href="#library">我的题库</a>
+        <a href="#home">刷题室</a>
+        <a href="#wrong">错题本</a>
+        <a href="#saved">收藏</a>
+      </nav>
+      <span class="device"><i></i><span>纯本地运行</span></span>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><p>正在初始化知习通用题库生成器…</p></main>
+  <footer>
+    <span>知习 · 通用题库生成器（支持 PDF / Word 一键转刷题网站）</span>
+    <button id="reset-course" type="button">清空当前课程记录</button>
+  </footer>
+  <div id="notice" role="status"></div>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-msg"></p>
+      <div class="buttons">
+        <button value="cancel" autofocus>取消</button>
+        <button class="primary" value="yes" id="confirm-ok">确定</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="q-editor" class="editor-dialog">
+    <form id="q-editor-form" method="dialog">
+      <h2 id="ed-title">编辑题目</h2>
+      <div class="ed-grid">
+        <label>题型<select id="ed-type"><option value="单选题">单选题</option><option value="多选题">多选题</option><option value="判断题">判断题</option><option value="填空题">填空题</option></select></label>
+        <label>所属章节/分组<input id="ed-section" type="text" required></label>
+      </div>
+      <label class="ed-field">题干<textarea id="ed-stem" rows="3" required></textarea></label>
+      <div id="ed-opts-wrap" class="ed-field">
+        <label>选项（每行一项，格式如 A. 选项内容）<textarea id="ed-opts" rows="4" placeholder="A. 选项一&#10;B. 选项二&#10;C. 选项三&#10;D. 选项四"></textarea></label>
+      </div>
+      <label class="ed-field">参考答案<input id="ed-key" type="text" placeholder="单选填 A，多选填 AC，判断填 正确（√）或 错误（×），填空用全角分号；分隔" required></label>
+      <label class="ed-field">考点解析 / 勘误说明（选填）<textarea id="ed-exp" rows="2"></textarea></label>
+      <div class="buttons" style="margin-top:14px">
+        <button type="button" id="ed-cancel">取消</button>
+        <button type="submit" class="primary">保存题目</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
